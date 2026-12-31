@@ -231,7 +231,14 @@ label.link.file { margin-top: 12px; }
 #serverBox { margin: 18px 0 10px; }
 .brand { gap: 14px; }
 
-#setupCard > .field { margin: 0 0 18px; }
+#codeCard { margin-bottom: 20px; padding: 14px; border: 2px solid var(--brand); border-radius: 8px; background: var(--brand-soft); }
+.code-row { display: flex; gap: 8px; }
+.code-row .input { flex: 1; min-width: 0; margin-top: 0; }
+#codeStatus { margin: 8px 0 0; font-weight: 600; }
+.code-label { display: block; margin-bottom: -2px; font-weight: 700; color: var(--ink); }
+
+#codeBox { margin: 10px 0 4px; }
+body.setup #codeBox { display: none; }
 
 /* Less on screen: one job, one next action. */
 header { padding-top: 10px; }

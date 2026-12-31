@@ -4,6 +4,8 @@ let setupOpen = false;
 
 function showSetup(open) {
   setupOpen = open;
+  // The centred start screen layout must not apply to setup.
+  if (open) document.body.classList.remove('start');
   document.body.classList.toggle('setup', open);
   $('setupCard').hidden = !open;
   window.scrollTo(0, 0);
@@ -117,6 +119,7 @@ async function openSetup() {
   const [profile, server] = await Promise.all([myProfile(), serverSettings()]);
   $('serverUrl').value = server.url;
   $('inviteCode').value = server.code;
+  $('codeStatus').textContent = server.code ? 'A code is saved.' : 'No code saved yet.';
   $('uploadStep').hidden = false;
   $('reviewStep').hidden = true;
   $('closeSetup').hidden = !profile;
@@ -212,6 +215,36 @@ $('closeSetup').addEventListener('click', async () => {
   } catch (error) {
     setupMessage(error.message, true);
   }
+});
+
+$('saveCode').addEventListener('click', async () => {
+  if (!$('inviteCode').value.trim()) {
+    $('codeStatus').textContent = 'Paste your code in the box first.';
+    return $('inviteCode').focus();
+  }
+  try {
+    await saveServer();
+  } catch (error) {
+    return setupMessage(error.message, true);
+  }
+  // With a profile already saved, there is nothing else to set up.
+  if (await myProfile()) {
+    if (currentJob) delete errors[storageKey(currentJob)];
+    showSetup(false);
+    render();
+  } else {
+    $('codeStatus').textContent = 'Code saved. Now upload your resume below.';
+  }
+});
+
+$('codeSave').addEventListener('click', async () => {
+  const code = $('codeQuick').value.trim();
+  if (!code) return $('codeQuick').focus();
+  await chrome.storage.local.set({ server: { ...(await serverSettings()), code } });
+  $('codeQuick').value = '';
+  delete errors[storageKey(currentJob)];
+  render();
+  $('action').click();
 });
 
 // The first time, there is nothing to work with until you set up.

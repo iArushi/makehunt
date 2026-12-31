@@ -72,6 +72,8 @@ function render() {
   $('busyText').textContent = working || '';
   $('error').textContent = errors[key] || '';
   $('error').hidden = !errors[key] || Boolean(working);
+  // A missing code is fixed right here.
+  $('codeBox').hidden = $('error').hidden || !errors[key].includes('invite code');
   $('startOver').hidden = !saved || Boolean(working);
 
   document.querySelectorAll('#progress button').forEach((button) => {
@@ -85,7 +87,7 @@ function render() {
   $('progress').hidden = !saved?.analysis || !usable;
   document.body.classList.toggle('apply', usable && step === 4);
   // Before the analysis there is one thing to do, so it sits in the middle.
-  document.body.classList.toggle('start', usable && !saved?.analysis);
+  document.body.classList.toggle('start', usable && !saved?.analysis && !setupOpen);
 
   const show = usable && !working;
   $('step1').hidden = !show || step !== 1;
