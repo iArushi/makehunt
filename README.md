@@ -22,32 +22,33 @@ The only things it clicks are the job's Apply button when you press "Help me app
 
 ## Set up
 
-You need Node.js 20.6 or newer, Google Chrome and an Anthropic API key.
+You need Node.js 22.9 or newer, Google Chrome and an Anthropic API key.
 
-1. Copy `profile.example.json` to `profile.json` and put your own details in it. The example person is made up.
-2. Create `server/.env` with one line: `ANTHROPIC_API_KEY=your-key`
-3. In the `server` folder, run `npm install`, then `npm start`.
-4. Open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select the `extension` folder.
-5. Open a job on LinkedIn and click the Makehunt icon.
+1. Create `server/.env` with one line: `ANTHROPIC_API_KEY=your-key`
+2. In the `server` folder, run `npm install`, then `npm start`.
+3. Open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select the `extension` folder.
+4. Click the Makehunt icon. Upload your resume as a PDF, check what was read and save.
+5. Open a job on LinkedIn.
 
-In `profile.json`, every entry in `facts` must be an exact copy of words in its bullet or project.
+To try it without your own resume, import `profile.example.json` on the setup screen. The example person is made up.
+
+To let others use your server, see [HOSTING.md](HOSTING.md).
 
 ## Privacy
 
-- Your profile stays in a file on your computer.
-- To analyze a job, the job text and your profile text are sent to Anthropic's API. Email, phone and links are not sent.
+- Your profile is kept in your browser's local storage, along with saved work.
+- To read an uploaded resume, the whole PDF, including contact details, is sent to the server and Anthropic's API.
+- To analyze a job and build a resume, your profile is sent to the server. The server does not store or log it. It sends the AI your work text, location and education, not your email, phone or links.
 - To match a drop down, the name of your city, university or degree is sent to find its other names.
-- Saved work is kept in the browser's local storage.
 
 ## Limits of this MVP
 
-- The profile is a file edited by hand, for one user.
+- A resume read from a PDF can contain mistakes. Check every line before saving.
 - Job sites change their pages often, so filling will not work everywhere. Check every form before you submit.
 - Attaching a file may upload it to the site straight away, even if you never submit.
 - The extension can read every site, for development. A public release should ask site by site.
 
 ## Next
 
-- Upload an existing resume and review what was read, in place of editing a file.
 - Remember approved answers for repeat questions. See `answer-memory-v2.md`.
-- Hosted server, sign in and usage limits.
+- A hosted server with sign in. Invite codes and daily limits are ready.

@@ -209,6 +209,28 @@ footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; background: 
 .origin, .changed { padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; background: var(--brand-soft); color: var(--brand); }
 .changed { background: var(--warn-bg); color: var(--warn); }
 
+/* Setup screen */
+body.setup { padding-bottom: 0; }
+body.setup main > :not(#setupCard), body.setup footer, body.setup #progress, body.setup #startOver { display: none !important; }
+#setupCard { border-bottom: 0; }
+#setupCard h2 { margin-bottom: 8px; }
+#setupCard h3 { margin: 18px 0 6px; font: 700 14px var(--serif); color: var(--ink); }
+.file { display: block; position: relative; cursor: pointer; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+label.secondary.file { margin: 14px 0 8px; padding: 10px; border-radius: 6px; text-align: center; font-weight: 600; }
+label.link.file { margin-top: 12px; }
+.field { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.field .input { margin-top: 4px; font-weight: 400; }
+.field textarea { resize: vertical; }
+.entry { margin-bottom: 10px; padding: 4px 12px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.confirm { display: flex; gap: 8px; margin-top: 18px; }
+#newResume { display: block; margin-top: 12px; }
+#setupMessage { margin-top: 10px; }
+#setupMessage.problem { padding: 8px 11px; border: 1px solid var(--bad-line); border-radius: 6px; background: var(--bad-bg); color: var(--bad); }
+#serverBox { margin: 18px 0 10px; }
+.brand { gap: 14px; }
+
 /* Less on screen: one job, one next action. */
 header { padding-top: 10px; }
 .brand { justify-content: flex-end; margin-bottom: 6px; }

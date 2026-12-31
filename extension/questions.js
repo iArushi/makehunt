@@ -11,7 +11,7 @@ let editingDraft = false;
 // "For whom?" chips and how each reads in the bullet. "other" adds no words.
 const AUDIENCES = [
   ['client', 'the client'],
-  ['school leaders or users', 'school leaders and users'],
+  ['users or customers', 'users and customers'],
   ['development team', 'the development team'],
   ['internal team', 'the internal team'],
   ['other', ''],

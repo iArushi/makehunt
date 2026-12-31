@@ -38,6 +38,7 @@ The less I have to do, the better, as long as nothing is guessed about me.
 
 | Step | What it does |
 |---|---|
+| Setup | Upload a resume, check what was read, save it in the browser |
 | Match | Reads the LinkedIn job, gives a match score, shows gaps with a task for each |
 | Questions | Asks up to 4 questions about work your profile may leave out |
 | Resume | Builds a one page resume from your facts, which you edit and download |
@@ -49,8 +50,8 @@ The less I have to do, the better, as long as nothing is guessed about me.
 
 ### What version 1 cannot do
 
-- It serves one person. The profile is a file edited by hand.
-- It runs only on the builder's computer.
+- The server is not online yet, so others cannot use it without running it.
+- Reading a real uploaded resume has not been tried.
 - Company website filling was tried on only two sites.
 - Easy Apply has not been confirmed on real LinkedIn.
 - Finding other names has not been tried on a real site.
@@ -65,8 +66,7 @@ The less I have to do, the better, as long as nothing is guessed about me.
 
 | Feature | What changes for you |
 |---|---|
-| **Upload your resume** | No files to edit. You check what was read and confirm it. |
-| **Anyone can use it** | Nothing to set up and no API key. See [HOSTING.md](HOSTING.md). |
+| **Anyone can use it** | A hosted server, so there is no API key or server to run. See [HOSTING.md](HOSTING.md). |
 | **Answer memory** | Answer a question once, approve saving it, and it is filled next time. See [answer-memory-v2.md](answer-memory-v2.md). |
 | **Smarter matching** | Finds other names for skills, job titles and colleges, and shows what it chose. |
 | **Better notes** | A connection note and referral message matched to the job. |

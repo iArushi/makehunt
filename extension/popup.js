@@ -1,7 +1,6 @@
 // Side panel: what is on screen, reading the job and saving.
 // questions.js handles steps 1 and 2, resume.js steps 3 and 4.
 
-const SERVER = 'http://127.0.0.1:8787';
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -84,7 +83,6 @@ function render() {
 
   // Show the steps only once there is something to move between.
   $('progress').hidden = !saved?.analysis || !usable;
-  document.querySelector('header').hidden = !saved;
   document.body.classList.toggle('apply', usable && step === 4);
   // Before the analysis there is one thing to do, so it sits in the middle.
   document.body.classList.toggle('start', usable && !saved?.analysis);
@@ -104,22 +102,12 @@ function render() {
   if (step === 4) showDone();
 }
 
-// Calls our own server, which calls the AI. The API key stays on the server.
+// Calls the server, which calls the AI. The API key stays on the server.
 async function askServer(route, job, extra) {
   const { title, company, location, description } = job;
-  let response;
-  try {
-    response = await fetch(`${SERVER}${route}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title, company, location, description, ...extra }),
-    });
-  } catch {
-    throw new Error('Could not reach the server. Is it running? (npm start in the server folder)');
-  }
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error);
-  return data;
+  const profile = await myProfile();
+  if (!profile) throw new Error('Set up your profile first. Press "My profile" at the top.');
+  return callServer(route, { title, company, location, description, profile, ...extra });
 }
 
 // Runs an AI request for one job, with a spinner. You can switch jobs while it works.

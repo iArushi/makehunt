@@ -2,17 +2,18 @@
 
 The goal: a person installs the extension and uses it. The AI runs on your API key, and they never see it.
 
-## Why they can't today
+## Where it stands
 
-| Today | Problem for another person |
+| Needed | Status |
 |---|---|
-| The server runs on your laptop | Their browser cannot reach it |
-| The server reads your `profile.json` | Their resume would be made from your experience |
-| No sign in or limits | Once online, anyone who finds the address could spend your money |
+| Each user sets up their own profile by uploading a resume | Built |
+| The server uses the sender's profile and stores nothing | Built |
+| Invite codes and a daily limit for each | Built |
+| The server online, on your API key | Your step, below |
 
-**Do not put today's server online as it is.** The first two must change in the code.
+It has been tested on one computer with a stand in for the AI, not yet online or with a real resume.
 
-## How it will work
+## How it works
 
 ```mermaid
 flowchart LR
@@ -23,23 +24,25 @@ flowchart LR
 
 The API key lives only on your server. Each person's profile lives in their own browser and is sent only when a task needs it.
 
-## What has to be built
-
-1. **A setup screen in the extension.** The user adds their resume details once. They are saved in their browser.
-2. **A server that uses the sender's profile,** not a file. Contact details stay in the extension, so the `/contact` address goes away.
-3. **Invite codes and a daily limit** for each code.
-4. **Online settings:** the server listens for outside requests, accepts only your extension, and uses HTTPS.
-5. **The extension points to the new server address,** in `popup.js` and `manifest.json`.
-
 ## What you do
 
 1. **Set a monthly spend limit** in the Claude Console before anything goes online.
 2. **Make a separate API key** for the hosted server, so you can switch it off on its own.
-3. **Pick a Node hosting service,** such as Render or Railway. Check its current price and limits.
-4. **Connect your GitHub repository** to it. Set the root folder to `server` and the start command to `node server.js`.
-5. **Add the key as a secret setting** named `ANTHROPIC_API_KEY`. Never put it in the code or on GitHub.
-6. **Give the extension to a few people** as a zip they load in Developer mode, each with their own invite code.
+3. **Pick a Node hosting service** that gives an https address, such as Render or Railway. Check its current price and limits.
+4. **Connect your GitHub repository** to it. Set the root folder to `server`, the build command to `npm install` and the start command to `node server.js`.
+5. **Add these settings** on the host. Never put them in the code or on GitHub.
+
+   | Setting | Value |
+   |---|---|
+   | `ANTHROPIC_API_KEY` | your new key |
+   | `INVITE_CODES` | one long random code for each person, separated by commas |
+   | `DAILY_LIMIT` | AI calls a day for each code (40 if not set) |
+
+   **`INVITE_CODES` must be set.** Without it the server only answers its own computer.
+6. **Give each person** the `extension` folder as a zip, your server's address and their own code. They load it in Developer mode and open **Server and invite code** on the setup screen.
 7. **Later, publish on the Chrome Web Store.** It needs a developer account with a one time fee, a privacy policy and a review. Ask for site access one site at a time first, because access to every site slows review.
+
+To remove someone, delete their code and restart the server. The daily count also starts again when the server restarts.
 
 ## Your duties once others use it
 
@@ -47,6 +50,6 @@ The API key lives only on your server. Each person's profile lives in their own 
 - Their resume text passes through your server. Do not store or log it.
 - Tell them in plain words what is sent to the AI, and how to delete their data.
 
-## Order
+## Start small
 
-Steps 1 to 4 of "What has to be built" make a small private test possible. Try it with two or three people you know before doing more.
+Try it with two or three people you know before doing more.

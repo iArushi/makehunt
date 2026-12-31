@@ -254,7 +254,7 @@ export function buildResume(draft, profile, job, { shown = [], allowed = [], not
   const addedText = added.map((b) => b.text).join(' ');
   const proven = [...new Set([...added.map((b) => b.keyword), ...allowed.filter((k) => hasPhrase(addedText, k))])];
   const groups = Object.entries(profile.skills).map(([label, value]) => ({ label, list: value.split(',').map((s) => s.trim()).filter(Boolean) }));
-  const product = groups.find((g) => g.label === 'Product') || groups[0];
+  const product = groups.find((g) => g.label === 'Product') || groups[0] || groups[groups.push({ label: 'Skills', list: [] }) - 1];
   for (const keyword of proven) {
     if (!groups.some((g) => g.list.some((item) => hasPhrase(item, keyword)))) product.list.push(keyword);
   }
@@ -281,7 +281,7 @@ export function buildResume(draft, profile, job, { shown = [], allowed = [], not
   const skills = groups.map(({ label, list }) => ({ label, items: list.map(withProof).join(', ') }));
 
   const { name, headline, location, email, phone, links = {} } = profile;
-  const { degree, university, years, cgpa } = profile.education;
+  const { degree, university, years, cgpa } = profile.education || {};
   const resume = {
     version: 10,
     header: { name, headline, location, contact: [email, phone, ...Object.values(links)].filter(Boolean).join(' | ') },
@@ -293,7 +293,7 @@ export function buildResume(draft, profile, job, { shown = [], allowed = [], not
     experience,
     skills,
     projects,
-    education: `${degree}, ${university}, ${years}${cgpa ? `, CGPA ${cgpa}` : ''}`,
+    education: [degree, university, years, cgpa && `CGPA ${cgpa}`].filter(Boolean).join(', '),
     cover_note: [], // written in the panel from "notes"
     relevance,
     sources,

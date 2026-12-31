@@ -176,15 +176,8 @@ async function listNames(fields, values) {
     let others = await stored(key);
     if (!others) {
       try {
-        const response = await fetch(`${SERVER}/alternates`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kind: kinds[type], value }),
-        });
-        if (response.ok) {
-          others = (await response.json()).names;
-          await chrome.storage.local.set({ [key]: others }); // asked once, then remembered
-        }
+        others = (await callServer('/alternates', { kind: kinds[type], value })).names;
+        await chrome.storage.local.set({ [key]: others }); // asked once, then remembered
       } catch { /* your own spelling is still tried */ }
     }
     names[type] = [...new Set([value, ...(others || [])])];
@@ -215,15 +208,8 @@ async function fillPage(tab) {
   const found = scans[tab.id];
   if (found.error) throw new Error(found.error);
 
-  let profile;
-  try {
-    const response = await fetch(`${SERVER}/contact`);
-    if (!response.ok) throw new Error();
-    profile = await response.json();
-  } catch {
-    throw new Error('Could not get your details from the server. Start it with npm start, then press "Fill this page" again.');
-  }
-  if (!profile.name) throw new Error('Restart the server (npm start) so it can send your name, then press "Fill this page" again.');
+  const profile = await myProfile();
+  if (!profile) throw new Error('Set up your profile first. Press "My profile" at the top.');
 
   const job = await jobForTab(tab);
   const pdf = job.work?.pdf;

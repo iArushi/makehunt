@@ -24,14 +24,9 @@ async function tabForThisJob() {
 }
 
 async function contactDetails() {
-  let response;
-  try {
-    response = await fetch(`${SERVER}/contact`);
-  } catch {
-    throw new Error('Could not reach the server. Is it running? (npm start in the server folder)');
-  }
-  if (!response.ok) throw new Error('The server could not give your contact details. Restart it with npm start.');
-  return response.json();
+  const profile = await myProfile();
+  if (!profile) throw new Error('Set up your profile first. Press "My profile" at the top.');
+  return profile;
 }
 
 // Fills whatever step is showing. Returns the page's report.

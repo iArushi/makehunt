@@ -10,6 +10,7 @@
   <header>
     <div class="brand">
       <button id="startOver" class="link" hidden>Start over</button>
+      <button id="editProfile" class="link">My profile</button>
     </div>
     <nav id="progress">
       <button data-step="1">Match</button>
@@ -20,6 +21,31 @@
   </header>
 
   <main>
+    <!-- Setup: your details, kept in this browser -->
+    <section id="setupCard" class="card" hidden>
+      <div id="uploadStep">
+        <h2>Set up your profile</h2>
+        <p>Upload your resume as a PDF. Makehunt reads it, you check it, and it stays in this browser.</p>
+        <label class="secondary file">Upload resume (PDF)<input id="resumeFile" type="file" accept="application/pdf,.pdf"></label>
+        <p class="small">Your resume, including contact details, is sent to the server and Anthropic's AI to be read.</p>
+        <label class="link file">I have a Makehunt profile file<input id="profileFile" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="setupMessage" class="small"></p>
+      <div id="reviewStep" hidden>
+        <h2>Check your details</h2>
+        <p class="small">Resumes are built only from what is written here.</p>
+        <div id="reviewFields"></div>
+        <label class="confirm"><input id="confirmTrue" type="checkbox"> Everything here is true</label>
+        <button id="saveProfile" class="primary big" disabled>Save profile</button>
+        <button id="newResume" class="link">Upload a different resume</button>
+      </div>
+      <details id="serverBox">
+        <summary>Server and invite code</summary>
+        <label class="field">Server address<input id="serverUrl" class="input"></label>
+        <label class="field">Invite code (if you were given one)<input id="inviteCode" class="input"></label>
+      </details>
+      <button id="closeSetup" class="link" hidden>Close without saving</button>
+    </section>
     <p id="status" class="card" hidden></p>
 
     <!-- Any site outside LinkedIn -->
@@ -135,6 +161,8 @@
 
   <script src="lib/jspdf.umd.min.js"></script>
   <script src="popup.js"></script>
+  <script src="profile.js"></script>
+  <script src="setup.js"></script>
   <script src="questions.js"></script>
   <script src="pdf.js"></script>
   <script src="notes.js"></script>
