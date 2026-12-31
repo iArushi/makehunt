@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Makehunt",
+  "version": "0.1.0",
+  "description": "Tailor your resume to a LinkedIn job.",
+  "permissions": ["scripting", "storage", "sidePanel", "tabs"],
+  // DEVELOPMENT ONLY: "<all_urls>" here and in the second content script lets Makehunt read any site.
+  // For a public release, change this to optional_host_permissions and ask per site.
+  "host_permissions": ["https://www.linkedin.com/*", "http://127.0.0.1:8787/*", "<all_urls>"],
+  "action": { "default_title": "Open Makehunt" },
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/jobs/*"],
+      "js": ["selectors.js", "content.js", "apply.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["apply-scan.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

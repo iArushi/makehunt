@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Makehunt</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- This page is the Chrome side panel. -->
+  <header>
+    <div class="brand">
+      <button id="startOver" class="link" hidden>Start over</button>
+    </div>
+    <nav id="progress">
+      <button data-step="1">Match</button>
+      <button data-step="2">Questions</button>
+      <button data-step="3">Resume</button>
+      <button data-step="4">Apply</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="status" class="card" hidden></p>
+
+    <!-- Any site outside LinkedIn -->
+    <section id="siteCard" class="card" hidden>
+      <h2>Company site detected</h2>
+      <p id="siteAddress" class="small"></p>
+      <p id="siteJob"></p>
+      <div id="siteAsk">
+        <input id="siteTitle" class="input" placeholder="Job title">
+        <input id="siteCompany" class="input" placeholder="Company">
+      </div>
+      <p id="newPage" class="summary" hidden>New page detected</p>
+      <div class="actions">
+        <button id="fillPage" class="primary">Fill this page</button>
+      </div>
+      <button id="scanPage" class="link">Preview without filling</button>
+      <div id="fillResult"></div>
+      <div id="scanResult"></div>
+      <button id="copyReport" class="link" hidden>Copy debug report</button>
+    </section>
+
+    <section id="jobCard" class="card" hidden>
+      <h2 id="title"></h2>
+      <p id="meta" class="small"></p>
+      <span id="badge"></span>
+      <details id="jobDescription">
+        <summary>Job description</summary>
+        <div id="description"></div>
+      </details>
+    </section>
+
+    <div id="busy" class="card" hidden>
+      <span class="spinner"></span>
+      <span id="busyText"></span>
+    </div>
+    <p id="error" class="card" hidden></p>
+
+    <section id="welcome" class="card welcome" hidden>
+      <h2>A resume for each job you want</h2>
+      <p class="small">Open a job on LinkedIn and it will show up here.</p>
+      <ol>
+        <li><div><strong>See your match</strong>What the job asks for, and what you already show.</div></li>
+        <li><div><strong>Answer a few questions</strong>Add real work your profile leaves out.</div></li>
+        <li><div><strong>Apply</strong>A one page resume, and help filling the form.</div></li>
+      </ol>
+      <p class="promise">Nothing is invented. You always click Submit yourself.</p>
+    </section>
+
+    <!-- Step 1 -->
+    <section id="step1" hidden>
+      <p id="intro" class="card">Press "Analyze this job" to see which of its keywords your profile shows.</p>
+      <div id="score" class="card">
+        <div class="ring"><span id="scoreNumber"></span></div>
+        <div>
+          <span id="scoreLabel"></span>
+          <p class="small">Keyword match between this job and your profile</p>
+        </div>
+      </div>
+      <div id="keywordCard" class="card">
+        <div id="chips" class="chips"></div>
+        <div class="legend">
+          <span style="color: var(--ok)">In your profile</span>
+          <span style="color: var(--warn)">Related</span>
+          <span style="color: var(--bad)">Missing</span>
+        </div>
+        <p id="askLine"></p>
+      </div>
+      <details id="detailBox">
+        <summary>Gaps and requirements</summary>
+        <div id="gapBox" class="card"></div>
+        <div id="requirements" class="card"></div>
+      </details>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="step2" hidden>
+      <div id="questionBox"></div>
+    </section>
+
+    <!-- Step 3 -->
+    <section id="step3" hidden>
+      <button id="rewrite" class="link">Write again</button>
+      <div id="fitBox" class="card" hidden></div>
+      <div id="resumeBody"></div>
+      <button id="showFacts" class="link">Show where each line came from</button>
+      <div id="factsBox" hidden></div>
+    </section>
+
+    <!-- Step 4 -->
+    <section id="step4" class="card" hidden>
+      <h2>Your resume is ready</h2>
+      <p id="success"></p>
+      <p id="finalScore" class="match"></p>
+      <div class="pair">
+        <button id="openPdf" class="secondary">Open PDF</button>
+        <button id="copyNote" class="secondary">Copy cover note</button>
+      </div>
+      <button id="helpApply" class="primary">Help me apply</button>
+      <button id="fillStep" class="secondary" hidden>Fill this step</button>
+      <div id="applyReport"></div>
+    </section>
+
+    <details id="recentCard" class="card" hidden>
+      <summary>Recent jobs</summary>
+      <div id="recentList"></div>
+    </details>
+  </main>
+
+  <footer id="footer" hidden>
+    <button id="action" class="primary"></button>
+    <p id="hint" class="small"></p>
+  </footer>
+
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="popup.js"></script>
+  <script src="questions.js"></script>
+  <script src="pdf.js"></script>
+  <script src="notes.js"></script>
+  <script src="resume.js"></script>
+  <script src="applyPanel.js"></script>
+  <script src="scanPanel.js"></script>
+</body>
+</html>

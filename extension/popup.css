@@ -1,0 +1,230 @@
+/* Makehunt side panel. Colours and spacing are set once here. */
+:root {
+  --brand: #1f4d3f; --brand-dark: #173a30; --brand-soft: #f1f4f2;
+  --ink: #1c1b19; --text: #3a3834; --muted: #77736b; --line: #e6e3dd; --field: #cfcbc2; --bg: #fff; --card: #fff;
+  --ok: #24613f; --ok-bg: #fff; --ok-line: #b9d3c4;
+  --warn: #7a4d0b; --warn-bg: #fbf7ee; --warn-line: #e8dcbf;
+  --bad: #99332a; --bad-bg: #fbf2f0; --bad-line: #ecd0cb;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding-bottom: 112px; background: var(--bg); color: var(--text); font: 13px/1.55 "Segoe UI", system-ui, sans-serif; }
+[hidden] { display: none !important; }
+h1, h2 { margin: 0; color: var(--ink); line-height: 1.3; font-family: var(--serif); font-weight: 700; }
+h1 { font-size: 17px; }
+h2 { font-size: 16px; }
+strong { color: var(--ink); }
+p { margin: 0 0 8px; }
+p:empty { display: none; }
+.small { font-size: 12px; color: var(--muted); }
+
+/* ---------- Controls ---------- */
+button, textarea, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border-radius: 6px; padding: 8px 14px; font-weight: 600; }
+button:disabled { opacity: 0.4; cursor: default; }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.primary { border: 1px solid var(--brand); background: var(--brand); color: #fff; }
+.primary:hover:not(:disabled) { background: var(--brand-dark); }
+.secondary { border: 1px solid var(--field); background: #fff; color: var(--ink); }
+.secondary:hover:not(:disabled) { border-color: var(--ink); }
+.link { border: 0; background: none; padding: 0; color: var(--brand); font-size: 12px; font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }
+.big { display: block; width: 100%; margin-top: 8px; padding: 10px; }
+.input { display: block; width: 100%; margin-top: 8px; padding: 7px 10px; border: 1px solid var(--field); border-radius: 6px; background: #fff; }
+textarea.input { field-sizing: content; }
+textarea:focus, .input:focus { outline: 2px solid var(--brand); outline-offset: -1px; border-color: transparent; }
+input[type="checkbox"] { accent-color: var(--brand); width: 15px; height: 15px; margin-top: 3px; }
+
+/* ---------- Header and steps ---------- */
+header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); padding: 12px 16px 0; }
+.brand { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+#progress { display: flex; gap: 18px; }
+#progress button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 0 0 8px; margin-bottom: -1px; color: var(--muted); font-size: 12px; font-weight: 400; }
+#progress button:disabled { opacity: 1; }
+#progress button.done { color: var(--ink); }
+#progress button.current { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+
+/* ---------- Sections, divided by thin lines ---------- */
+main { padding: 0 16px; }
+.card { padding: 18px 0; border-bottom: 1px solid var(--line); }
+main > section:last-of-type.card, #step4 { border-bottom: 0; }
+.card > strong { display: block; margin-bottom: 6px; font-size: 13px; }
+
+details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after { content: ""; margin-left: auto; width: 7px; height: 7px; border-right: 2px solid #9ca3af; border-bottom: 2px solid #9ca3af; transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s; }
+details[open] > summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+
+/* Welcome, before a job is open */
+.welcome h2 { font-size: 20px; margin-bottom: 4px; }
+.welcome ol { margin: 14px 0; padding-left: 18px; }
+.welcome li { margin-bottom: 10px; color: var(--muted); }
+.welcome li strong { display: block; }
+.promise { margin: 0; font-size: 12px; color: var(--muted); }
+/* The company site card takes its place. */
+#siteCard:not([hidden]) ~ #welcome, #siteCard:not([hidden]) ~ #status { display: none; }
+
+/* The job */
+#meta { margin: 4px 0 10px; }
+#badge { font-size: 12px; color: var(--muted); }
+#jobDescription { margin-top: 8px; font-size: 12px; }
+#description { white-space: pre-wrap; max-height: 220px; overflow-y: auto; margin-top: 8px; font-weight: 400; }
+
+.compact { padding: 12px 0; }
+.compact #meta { margin: 2px 0 0; }
+.compact #jobDescription, .compact #badge { display: none; }
+
+/* Working and errors */
+#busy { display: flex; align-items: center; gap: 10px; }
+.spinner { flex-shrink: 0; width: 18px; height: 18px; border: 3px solid var(--brand-soft); border-top-color: var(--brand); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#error { margin-top: 14px; padding: 10px 12px; border: 1px solid var(--bad-line); border-radius: 6px; background: var(--bad-bg); color: var(--bad); }
+
+/* ---------- Step 1: score and keywords ---------- */
+#score { --tone: var(--ink); }
+#score[data-level="low"] { --tone: var(--bad); }
+#score[data-level="mid"] { --tone: var(--warn); }
+#score[data-level="high"] { --tone: var(--ok); }
+.ring::after { content: " / 100"; font-size: 13px; color: var(--muted); }
+#scoreNumber { font: 700 34px/1.2 var(--serif); color: var(--ink); }
+#scoreLabel { display: block; font-weight: 700; color: var(--tone); }
+#score p { margin: 0; }
+#score::after { content: ""; display: block; height: 3px; margin-top: 10px; background: linear-gradient(90deg, var(--tone) calc(var(--score, 0) * 1%), var(--line) 0); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.kw { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; font-size: 12px; border: 1px solid; }
+.kw::before, .legend span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.kw.shown { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-line); }
+.kw.related { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+.kw.missing { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+.legend { display: flex; gap: 14px; margin: 4px 0 10px; font-size: 11px; font-weight: 600; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+#askLine { margin: 0; font-weight: 600; color: var(--ink); }
+
+.group { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.group:last-child { border-bottom: 0; }
+.group-item { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.gap-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 8px; }
+.gap-head strong { font: 700 15px var(--serif); }
+.gap-head strong::first-letter { text-transform: uppercase; }
+.priority { font-size: 11px; font-weight: 600; color: var(--bad); }
+.todo, .why { margin-top: 8px; }
+.todo { padding: 9px 11px; border-radius: 6px; background: var(--brand-soft); }
+.todo-label { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; color: var(--brand); }
+.todo p, .why p { margin: 0; color: var(--ink); line-height: 1.6; }
+.requirement { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; }
+.requirement > div { flex: 1; }
+.badge { flex-shrink: 0; width: 56px; font-size: 11px; font-weight: 700; padding: 1px 0; }
+.badge.met { color: var(--ok); }
+.badge.not_met { color: var(--warn); }
+.badge.unclear { color: var(--muted); }
+
+/* ---------- Step 2: questions ---------- */
+.meter { display: none; }
+.progress-line { color: var(--muted); font-size: 12px; }
+.keyword { font-size: 21px; margin: 4px 0 6px; }
+.found { border-left: 2px solid var(--field); padding: 2px 0 2px 12px; margin: 12px 0; font-size: 12px; }
+.found p { margin: 4px 0 0; }
+.label { margin: 14px 0 6px; font-weight: 700; color: var(--ink); }
+.pick { border: 1px solid var(--field); border-radius: 4px; background: #fff; font-size: 12px; font-weight: 400; padding: 4px 10px; }
+.pick:hover:not(:disabled) { border-color: var(--ink); }
+.pick.selected { background: var(--ink); border-color: var(--ink); color: #fff; }
+.note { background: var(--warn-bg); border-radius: 6px; padding: 7px 10px; margin-top: 8px; font-size: 12px; color: var(--warn); }
+.amount-row { display: flex; gap: 8px; }
+.amount-row .input { margin-top: 0; }
+.amount-row .unit { flex: 1; }
+.input.amount { width: 110px; }
+.bottom { display: flex; justify-content: space-between; margin-top: 14px; }
+.bottom .link:only-child { margin-left: auto; }
+.added { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.added > div { flex: 1; }
+.match { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+
+/* ---------- Step 3: resume ---------- */
+#rewrite { margin-top: 12px; }
+#resumeBody details { padding: 11px 0; }
+#resumeBody summary { font: 700 14px var(--serif); color: var(--ink); }
+#resumeBody h3 { font-size: 12px; margin: 14px 0 4px; color: var(--ink); }
+#resumeBody h3.employer { font-size: 13px; }
+#resumeBody textarea { display: block; width: 100%; field-sizing: content; margin-top: 6px; padding: 6px 9px; line-height: 1.5; border: 1px solid var(--line); border-radius: 4px; resize: vertical; }
+#resumeBody .secondary { margin-top: 10px; font-size: 12px; padding: 5px 12px; }
+#factsBox { margin-top: 8px; font-size: 12px; }
+#factsBox p { margin-bottom: 10px; }
+.keywords { font-size: 12px; }
+.keywords p:last-child { margin: 0; }
+#fitBox { padding: 12px; background: var(--bad-bg); border: 1px solid var(--bad-line); border-radius: 6px; }
+.fit-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; }
+.fit-row span { flex: 1; }
+.fit-row button { flex-shrink: 0; font-size: 12px; padding: 4px 10px; }
+
+/* ---------- Step 4: apply ---------- */
+#step4 h2 { margin-bottom: 6px; }
+#success { overflow-wrap: anywhere; }
+.match { margin: 0 0 12px; font-weight: 400; font-size: 13px; color: var(--muted); }
+.pair { display: flex; gap: 8px; }
+.pair button { flex: 1; }
+#step4 > button { display: block; width: 100%; margin-top: 8px; padding: 10px; }
+#applyReport { text-align: left; margin-top: 14px; }
+#applyReport .summary { font-weight: 700; color: var(--ink); }
+#applyReport .question, #applyReport .problem { border-radius: 10px; padding: 9px 12px; }
+#applyReport .question { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+#applyReport .problem { background: var(--bad-bg); border: 1px solid var(--bad-line); }
+#applyReport .next { margin-top: 12px; font-weight: 600; color: var(--ink); }
+
+/* ---------- Company sites ---------- */
+#siteAddress { overflow-wrap: anywhere; margin: 2px 0 8px; }
+#siteJob { font-weight: 600; color: var(--ink); }
+#siteAsk input { margin-top: 6px; }
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+.actions button { flex: 1; }
+#copyReport { display: block; margin-top: 12px; font-size: 12px; padding: 5px 10px; }
+#newPage { margin: 8px 0 0; font-weight: 700; color: var(--ink); }
+#scanResult p, #fillResult p { margin-top: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tags span { padding: 2px 8px; border-radius: 4px; font-size: 12px; border: 1px solid; }
+.tags.ok span { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-line); }
+.tags.you span { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+.heading { margin: 12px 0 0 !important; font-weight: 700; font-size: 12px; color: var(--ink); }
+#fillResult { margin-top: 4px; }
+#fillResult .summary { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+#fillResult .item { margin: 4px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--warn-bg); border: 1px solid var(--warn-line); font-size: 12px; }
+#fillResult .problem { background: var(--bad-bg); border: 1px solid var(--bad-line); border-radius: 10px; padding: 8px 11px; }
+#fillResult .next { font-weight: 600; color: var(--ink); }
+
+#recentCard summary { font-weight: 700; color: var(--ink); }
+#recentList p { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; }
+
+footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; background: #fff; border-top: 1px solid var(--line); padding: 10px 16px; text-align: center; }
+#action { width: 100%; padding: 10px; }
+#hint { margin: 6px 0 0; }
+
+/* Keyword check and where each line came from */
+.tags.plain span { border-color: var(--line); color: var(--text); }
+.keywords .heading { margin-top: 14px !important; margin-bottom: 0; }
+#showFacts { display: block; margin: 14px 0; }
+#factsBox h3 { margin: 20px 0 8px; font: 700 15px var(--serif); color: var(--ink); }
+.fact { margin-bottom: 8px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; }
+#factsBox .fact p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; }
+.fact-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fact-head strong:empty { display: none; }
+.origin, .changed { padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; background: var(--brand-soft); color: var(--brand); }
+.changed { background: var(--warn-bg); color: var(--warn); }
+
+/* Less on screen: one job, one next action. */
+header { padding-top: 10px; }
+.brand { justify-content: flex-end; margin-bottom: 6px; }
+#title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#meta { margin-bottom: 0; }
+#badge, #jobDescription, #intro, #hint:empty { display: none; }
+#jobCard { border-bottom: 0; padding-bottom: 6px; }
+#detailBox > summary { padding: 14px 0; font-weight: 600; color: var(--ink); }
+#copyReport { padding: 0; }
+body:not(.apply) #siteCard[hidden] ~ #recentCard { display: none; }
+
+/* The start screen: the job and its button, together in the middle. */
+body.start:has(#siteCard[hidden]) { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding: 0 0 8vh; text-align: center; }
+body.start:has(#siteCard[hidden]) #jobCard { padding: 0 8px; }
+body.start:has(#siteCard[hidden]) #title { font-size: 20px; margin-bottom: 4px; -webkit-line-clamp: 4; }
+body.start:has(#siteCard[hidden]) footer { position: static; border: 0; padding-top: 20px; }
+body.start:has(#siteCard[hidden]) #hint { margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

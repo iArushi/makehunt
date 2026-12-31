@@ -1,0 +1,190 @@
+{
+  "name": "Asha Rao",
+  "headline": "Product Analyst",
+  "location": "Bengaluru, India",
+  "open_to": "Full time product roles in India",
+  "email": "asha.rao@example.com",
+  "phone": "+91 90000 00000",
+  "links": {
+    "linkedin": "linkedin.com/in/example",
+    "github": "github.com/example"
+  },
+  "original_summary": "Product analyst with 2 years of work on a learning app, from user interviews to release checks.",
+  "experience": [
+    {
+      "id": "acme",
+      "company": "Acme Learning",
+      "role": "Product Analyst",
+      "dates": "Jul 2024 to Present",
+      "context": "A small learning app for schools.",
+      "bullets": [
+        {
+          "id": "a1",
+          "text": "Ran 12 user interviews with teachers. Turned the notes into 5 product requirements."
+        },
+        {
+          "id": "a2",
+          "text": "Wrote user stories for the sign up flow. Found 7 issues in testing before release."
+        },
+        {
+          "id": "a3",
+          "text": "Built a weekly GA4 report on sign ups. Shared it with the team every Monday."
+        }
+      ]
+    },
+    {
+      "id": "orbit",
+      "company": "Orbit Labs",
+      "role": "Data Intern",
+      "dates": "Jan 2024 to Jun 2024",
+      "context": "A six month internship.",
+      "bullets": [
+        {
+          "id": "b1",
+          "text": "Cleaned survey data in Excel. Built a dashboard that the sales team used each week."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "name": "Study Planner",
+      "link": "",
+      "text": "Interviewed 8 students about revision habits. Chose a one screen weekly plan. Built a prototype in Figma and tested it with 5 students."
+    },
+    {
+      "id": "p2",
+      "name": "Expense Tracker",
+      "link": "",
+      "text": "Wrote a PRD for a shared expense app. Mapped the roadmap for 3 releases."
+    }
+  ],
+  "skills": {
+    "Product": "user interviews, user stories, PRDs, roadmapping",
+    "Technical": "SQL, Excel, GA4",
+    "Tools": "Figma, Jira"
+  },
+  "education": {
+    "degree": "B.Tech, Computer Science",
+    "university": "Example University",
+    "years": "2020 to 2024",
+    "cgpa": "8.0"
+  },
+  "extra_facts": [
+    "Ran the college product club for one year."
+  ],
+  "skillProof": {
+    "user interviews": "12 with teachers",
+    "GA4": "weekly sign up report"
+  },
+  "intros": {
+    "product": "",
+    "analyst": ""
+  },
+  "facts": [
+    {
+      "id": "a1a",
+      "bulletId": "a1",
+      "topics": [],
+      "text": "Ran 12 user interviews with teachers"
+    },
+    {
+      "id": "a1b",
+      "bulletId": "a1",
+      "topics": [],
+      "text": "Turned the notes into 5 product requirements"
+    },
+    {
+      "id": "a2a",
+      "bulletId": "a2",
+      "topics": [],
+      "text": "Wrote user stories for the sign up flow"
+    },
+    {
+      "id": "a2b",
+      "bulletId": "a2",
+      "topics": [],
+      "text": "Found 7 issues in testing before release"
+    },
+    {
+      "id": "a3a",
+      "bulletId": "a3",
+      "topics": [],
+      "text": "Built a weekly GA4 report on sign ups"
+    },
+    {
+      "id": "a3b",
+      "bulletId": "a3",
+      "topics": [],
+      "text": "Shared it with the team every Monday"
+    },
+    {
+      "id": "b1a",
+      "bulletId": "b1",
+      "topics": [],
+      "text": "Cleaned survey data in Excel"
+    },
+    {
+      "id": "b1b",
+      "bulletId": "b1",
+      "topics": [],
+      "text": "Built a dashboard that the sales team used each week"
+    },
+    {
+      "id": "p1a",
+      "bulletId": "p1",
+      "topics": [],
+      "text": "Interviewed 8 students about revision habits"
+    },
+    {
+      "id": "p1b",
+      "bulletId": "p1",
+      "topics": [],
+      "text": "Chose a one screen weekly plan"
+    },
+    {
+      "id": "p1c",
+      "bulletId": "p1",
+      "topics": [],
+      "text": "Built a prototype in Figma and tested it with 5 students"
+    },
+    {
+      "id": "p2a",
+      "bulletId": "p2",
+      "topics": [],
+      "text": "Wrote a PRD for a shared expense app"
+    },
+    {
+      "id": "p2b",
+      "bulletId": "p2",
+      "topics": [],
+      "text": "Mapped the roadmap for 3 releases"
+    }
+  ],
+  "style": {
+    "rules": [
+      "Start with a plain past tense verb.",
+      "Use concrete nouns. Keep every number.",
+      "Write short sentences."
+    ],
+    "banned_words": [
+      "passionate",
+      "leverage",
+      "synergy"
+    ],
+    "verbs": [
+      "Ran",
+      "Wrote",
+      "Built",
+      "Led",
+      "Mapped",
+      "Found"
+    ],
+    "leads": [],
+    "summaries": {
+      "product": "Product analyst with 2 years of work on a learning app. I run user interviews, write user stories and check releases.",
+      "analyst": "Analyst with 2 years of work on a learning app. I build weekly reports and turn survey data into dashboards."
+    }
+  }
+}
