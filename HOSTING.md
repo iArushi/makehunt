@@ -9,9 +9,9 @@ The goal: a person installs the extension and uses it. The AI runs on your API k
 | Each user sets up their own profile by uploading a resume | Built |
 | The server uses the sender's profile and stores nothing | Built |
 | Invite codes and a daily limit for each | Built |
-| The server online, on your API key | Your step, below |
+| The server online, on your API key | Running at https://makehunt.onrender.com |
 
-It has been tested on one computer with a stand in for the AI, not yet online or with a real resume.
+The extension uses that address by default. Users only enter their invite code.
 
 ## How it works
 
@@ -39,7 +39,7 @@ The API key lives only on your server. Each person's profile lives in their own 
    | `DAILY_LIMIT` | AI calls a day for each code (40 if not set) |
 
    **`INVITE_CODES` must be set.** Without it the server only answers its own computer.
-6. **Give each person** the `extension` folder as a zip, your server's address and their own code. They load it in Developer mode and open **Server and invite code** on the setup screen.
+6. **Give each person** the `extension` folder as a zip, and their own code. They load it in Developer mode and type the code on the setup screen.
 7. **Later, publish on the Chrome Web Store.** It needs a developer account with a one time fee, a privacy policy and a review. Ask for site access one site at a time first, because access to every site slows review.
 
 To remove someone, delete their code and restart the server. The daily count also starts again when the server restarts.

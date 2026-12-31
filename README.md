@@ -20,14 +20,21 @@ A Chrome extension that helps a job seeker apply with a one page resume made for
 
 The only things it clicks are the job's Apply button when you press "Help me apply", your own uploaded resume in LinkedIn's list, and a matching city, university or degree in a suggestion list.
 
-## Set up
+## Use it with the hosted server
+
+1. Open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select the `extension` folder.
+2. Click the Makehunt icon, type your invite code and upload your resume.
+
+The server may take about a minute to answer the first time if it has been idle.
+
+## Run your own server
 
 You need Node.js 22.9 or newer, Google Chrome and an Anthropic API key.
 
 1. Create `server/.env` with one line: `ANTHROPIC_API_KEY=your-key`
 2. In the `server` folder, run `npm install`, then `npm start`.
 3. Open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select the `extension` folder.
-4. Click the Makehunt icon. Upload your resume as a PDF, check what was read and save.
+4. Click the Makehunt icon. Under **Server**, enter `http://localhost:8787`. Upload your resume as a PDF, check what was read and save.
 5. Open a job on LinkedIn.
 
 To try it without your own resume, import `profile.example.json` on the setup screen. The example person is made up.

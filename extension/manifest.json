@@ -6,7 +6,7 @@
   "permissions": ["scripting", "storage", "sidePanel", "tabs"],
   // DEVELOPMENT ONLY: "<all_urls>" here and in the second content script lets Makehunt read any site.
   // For a public release, change this to optional_host_permissions and ask per site.
-  "host_permissions": ["https://www.linkedin.com/*", "http://127.0.0.1:8787/*", "<all_urls>"],
+  "host_permissions": ["https://www.linkedin.com/*", "http://127.0.0.1:8787/*", "https://makehunt.onrender.com/*", "<all_urls>"],
   "action": { "default_title": "Open Makehunt" },
   "background": { "service_worker": "background.js" },
   "side_panel": { "default_path": "popup.html" },

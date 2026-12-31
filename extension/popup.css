@@ -231,6 +231,8 @@ label.link.file { margin-top: 12px; }
 #serverBox { margin: 18px 0 10px; }
 .brand { gap: 14px; }
 
+#setupCard > .field { margin: 0 0 18px; }
+
 /* Less on screen: one job, one next action. */
 header { padding-top: 10px; }
 .brand { justify-content: flex-end; margin-bottom: 6px; }
@@ -246,6 +248,7 @@ body:not(.apply) #siteCard[hidden] ~ #recentCard { display: none; }
 body.start:has(#siteCard[hidden]) { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding: 0 0 8vh; text-align: center; }
 body.start:has(#siteCard[hidden]) #jobCard { padding: 0 8px; }
 body.start:has(#siteCard[hidden]) #title { font-size: 20px; margin-bottom: 4px; -webkit-line-clamp: 4; }
+body.start:has(#siteCard[hidden]) header { position: fixed; top: 0; left: 0; right: 0; }
 body.start:has(#siteCard[hidden]) footer { position: static; border: 0; padding-top: 20px; }
 body.start:has(#siteCard[hidden]) #hint { margin-top: 10px; }
 

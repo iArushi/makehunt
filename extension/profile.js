@@ -1,6 +1,8 @@
 // The user's profile: how it is built from a resume, stored in this browser and sent to the server.
 
-const DEFAULT_SERVER = 'http://127.0.0.1:8787';
+// To run your own server on this computer, enter http://localhost:8787 on the setup screen.
+const DEFAULT_SERVER = 'https://makehunt.onrender.com';
+const OLD_DEFAULT = 'http://127.0.0.1:8787'; // saved by earlier versions
 
 const DEFAULT_STYLE = {
   rules: ['Start with a plain past tense verb.', 'Use concrete nouns. Keep every number.', 'Write short sentences.', 'No hyphens and no em dashes.'],
@@ -11,7 +13,11 @@ const DEFAULT_STYLE = {
 
 const readStored = async (key) => (await chrome.storage.local.get(key))[key] || null;
 const myProfile = () => readStored('profile');
-const serverSettings = async () => ({ url: DEFAULT_SERVER, code: '', ...(await readStored('server')) });
+const serverSettings = async () => {
+  const settings = { url: DEFAULT_SERVER, code: '', ...(await readStored('server')) };
+  if (settings.url === OLD_DEFAULT) settings.url = DEFAULT_SERVER;
+  return settings;
+};
 
 // Every call to the server goes through here, with your invite code if you have one.
 async function callServer(route, body) {
@@ -24,7 +30,7 @@ async function callServer(route, body) {
       body: JSON.stringify(body),
     });
   } catch {
-    throw new Error(`Could not reach the server at ${url}. Is it running?`);
+    throw new Error('Makehunt could not reach its server. Wait a minute and try again.');
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || `The server said ${response.status}. Restart or update it.`);

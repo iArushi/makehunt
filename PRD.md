@@ -50,7 +50,7 @@ The less I have to do, the better, as long as nothing is guessed about me.
 
 ### What version 1 cannot do
 
-- The server is not online yet, so others cannot use it without running it.
+- Others need an invite code, and load the extension by hand in Developer mode.
 - Reading a real uploaded resume has not been tried.
 - Company website filling was tried on only two sites.
 - Easy Apply has not been confirmed on real LinkedIn.

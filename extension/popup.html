@@ -23,6 +23,7 @@
   <main>
     <!-- Setup: your details, kept in this browser -->
     <section id="setupCard" class="card" hidden>
+      <label class="field">Invite code<input id="inviteCode" class="input" autocomplete="off"></label>
       <div id="uploadStep">
         <h2>Set up your profile</h2>
         <p>Upload your resume as a PDF. Makehunt reads it, you check it, and it stays in this browser.</p>
@@ -40,11 +41,10 @@
         <button id="newResume" class="link">Upload a different resume</button>
       </div>
       <details id="serverBox">
-        <summary>Server and invite code</summary>
+        <summary>Server</summary>
         <label class="field">Server address<input id="serverUrl" class="input"></label>
-        <label class="field">Invite code (if you were given one)<input id="inviteCode" class="input"></label>
       </details>
-      <button id="closeSetup" class="link" hidden>Close without saving</button>
+      <button id="closeSetup" class="link" hidden>Close</button>
     </section>
     <p id="status" class="card" hidden></p>
 
