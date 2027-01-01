@@ -147,10 +147,22 @@ function showKeywords() {
   $('action').textContent = questions ? 'Start' : 'Write my resume';
 }
 
+// The AI does not pick the same keywords every time, so the first result for a job is kept.
+// The same job and profile then always give the same score, also after "Start over".
+async function analysisFor(job) {
+  const key = `match:${storageKey(job)}`;
+  const profile = JSON.stringify(await myProfile());
+  const before = await stored(key);
+  if (before?.profile === profile) return before.analysis;
+  const analysis = await askServer('/keywords', job);
+  await chrome.storage.local.set({ [key]: { profile, analysis } });
+  return analysis;
+}
+
 async function analyze() {
   const job = currentJob;
   await withSpinner(job, 'Reading the job and checking your profile...', async () => ({
-    analysis: await askServer('/keywords', job),
+    analysis: await analysisFor(job),
     answers: {},
     at: 0,
     step: 1,
