@@ -45,17 +45,19 @@ function goToStep(step) {
 }
 
 function render() {
-  const job = currentJob;
+  // On another website, show a LinkedIn job only if this tab was opened from that job.
+  const unrelated = Boolean(siteTab) && !(currentJob && siteJobKey === storageKey(currentJob));
+  const job = unrelated ? null : currentJob;
   const key = job && storageKey(job);
   const working = readingPage ? 'Reading the job...' : busy[key];
   const usable = Boolean(job?.description);
   const step = currentStep();
 
   // With no job yet, the welcome card explains what to do.
-  const welcome = !job && (!pageMessage || pageMessage.startsWith('Open a job'));
+  const welcome = !job && !siteTab && (!pageMessage || pageMessage.startsWith('Open a job'));
   $('welcome').hidden = !welcome || readingPage;
   $('status').textContent = pageMessage;
-  $('status').hidden = !pageMessage || welcome || readingPage;
+  $('status').hidden = !pageMessage || welcome || readingPage || Boolean(siteTab);
 
   $('jobCard').hidden = !job;
   if (job) {
@@ -74,7 +76,7 @@ function render() {
   $('error').hidden = !errors[key] || Boolean(working);
   // A missing code is fixed right here.
   $('codeBox').hidden = $('error').hidden || !errors[key].includes('invite code');
-  $('startOver').hidden = !saved || Boolean(working);
+  $('startOver').hidden = !job || !saved || Boolean(working);
 
   document.querySelectorAll('#progress button').forEach((button) => {
     const number = Number(button.dataset.step);
@@ -84,7 +86,7 @@ function render() {
   });
 
   // Show the steps only once there is something to move between.
-  $('progress').hidden = !saved?.analysis || !usable;
+  $('progress').hidden = !usable || !saved?.analysis;
   document.body.classList.toggle('apply', usable && step === 4);
   // Before the analysis there is one thing to do, so it sits in the middle.
   document.body.classList.toggle('start', usable && !saved?.analysis && !setupOpen);

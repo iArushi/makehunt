@@ -2,6 +2,7 @@
 
 const scans = {}; // tab id -> { result } or { error }
 let siteTab = null;
+let siteJobKey = ''; // the LinkedIn job this tab was opened from, if any
 const typed = {}; // tab id -> job title and company you typed
 const fills = {}; // tab id -> checklist of the last fill
 const scannedUrl = {}; // tab id -> address at the last scan
@@ -21,11 +22,17 @@ const short = (text, max = 40) => (text.length > max ? `${text.slice(0, max - 1)
 
 async function showSite() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  siteTab = isCompanySite(tab?.url) ? tab : null;
+  const site = isCompanySite(tab?.url) ? tab : null;
+  const pending = await stored('pendingApply');
+  const jobKey = (site && pending?.tabId === site.id && pending.jobKey) || '';
+  // Redraw the job card only when it may change, so typing is not interrupted.
+  const changed = Boolean(site) !== Boolean(siteTab) || jobKey !== siteJobKey;
+  siteTab = site;
+  siteJobKey = jobKey;
   $('siteCard').hidden = !siteTab;
+  if (changed) render();
   showApply();
   if (!siteTab) return;
-  const pending = await stored('pendingApply');
   const known = pending?.tabId === siteTab.id && !typed[siteTab.id] ? pending : null;
   const url = new URL(siteTab.url);
   $('siteAddress').textContent = url.host + url.pathname;
